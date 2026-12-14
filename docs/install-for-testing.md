@@ -1,7 +1,8 @@
 # Install the Connect IQ development apps for testing
 
-BookWave has two separate apps: **BookWave Audio** is a music provider that downloads/plays books;
-**BookWave Companion** displays phone playback. Installing Companion alone does not enable watch audio.
+**BookWave Audio** is a music provider that downloads/plays books, and **BookWave Companion** displays
+phone playback. The separate **BookWave Mileage First** development face has its own
+[sideload and verification steps](testing/mileage-first.md).
 These are development builds, not Connect IQ Store releases. Physical acceptance is still pending.
 Upgrade the phone to the matching BookWave Android APK with device controls before pairing; keep app data.
 
@@ -58,8 +59,8 @@ key and source revision, then use their target PRGs. Never share/commit the priv
 PRG SHA-256, signing-key fingerprint, watch firmware and Android APK before testing. Face-feed consumers also need the same retained developer key (protected complications). The retained account anchor also refuses switching username/server over cached state; sync old progress, then use a fresh provider installation to switch accounts. Uninstalling a provider
 can remove its local watch media; sync pending listening progress before doing so.
 
-The face-state publisher is present, but this change builds no watch face. Its cross-app delivery and
-battery behavior remain physical tests. See [device tests](device-management-plan.md) GD-01–10 and
+The Mileage First development face reads protected complications. Its cross-app delivery and battery
+behavior remain physical tests. See [device tests](device-management-plan.md) GD-01–10 and
 [feed tests](watchface-state-plan.md) GF-01–07; Companion transport tests remain separate.
 
 Garmin's official [sideloading guide](https://developer.garmin.com/connect-iq/connect-iq-basics/your-first-app/)

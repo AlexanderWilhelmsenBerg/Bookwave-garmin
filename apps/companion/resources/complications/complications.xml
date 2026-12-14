@@ -1,1 +1,8 @@
-<complications><complication id="0" access="protected" longLabel="@Strings.FeedName" shortLabel="@Strings.FeedName" icon="@Drawables.FeedIcon"><faceIt defaultText="@Strings.FeedName"/></complication></complications>
+<complications>
+    <complication id="0" access="protected" longLabel="@Strings.FeedName" shortLabel="@Strings.FeedName" icon="@Drawables.FeedIcon">
+        <faceIt defaultText="@Strings.FeedName"/>
+    </complication>
+    <complication id="1" access="protected" longLabel="@Strings.WeatherFeedName" shortLabel="@Strings.WeatherFeedName" icon="@Drawables.FeedIcon">
+        <faceIt defaultText="@Strings.WeatherFeedName"/>
+    </complication>
+</complications>

@@ -43,7 +43,15 @@ module BookWaveFeed {
     }
     function phone(snapshot,live) {
         if(snapshot==null){return clear("PHONE");}
-        return publish(encode("PHONE",snapshot["title"],snapshot["chapterTitle"],snapshot["positionMs"],snapshot["durationMs"]==null?0:snapshot["durationMs"],
-            snapshot["updatedAt"],-1,live?(snapshot["playing"]?"playing":"paused"):"unknown","authorized"));
+        return publish(encodePhone(snapshot,live));
+    }
+
+    function encodePhone(snapshot,live) {
+        var value=encode("PHONE",snapshot["title"],snapshot["chapterTitle"],snapshot["positionMs"],snapshot["durationMs"]==null?0:snapshot["durationMs"],
+            snapshot["updatedAt"],-1,live?(snapshot["playing"]?"playing":"paused"):"unknown","authorized");
+        var chapterPosition=snapshot["chapterPositionMs"];
+        var chapterDuration=snapshot["chapterDurationMs"];
+        if(chapterPosition==null || chapterDuration==null){return value;}
+        return "2"+value.substring(1,value.length())+"|"+chapterPosition.toString()+"|"+chapterDuration.toString();
     }
 }

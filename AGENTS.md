@@ -11,7 +11,8 @@ The product is expected to grow into a small family of Connect IQ applications t
 - **BookWave Running Data Field** — audiobook state alongside Garmin activity metrics.
 - **BookWave Audio Provider** — owner-selected separate Audio Content Provider using existing WatchShelf Sidecar; implementation and outstanding acceptance are recorded in `docs/device-management-plan.md`.
 
-The initial implementation priority is the **Companion**. Do not start with the watch face.
+The initial implementation priority was the **Companion**. The owner has requested a development
+watch-face build while the physical cross-app gates remain open.
 
 ## Repository authority and boundaries
 
@@ -85,7 +86,7 @@ Bookwave-garmin/
 └── tools/
 ```
 
-The watch face, Data Field and selected Audio Provider belong in this repository but are **separate Connect IQ applications with separate application IDs and build artifacts**. Their listed directories are a target structure, not a claim of implementation. The Companion and provider expose a versioned BookWave Complications feed for a future watch face; see `docs/watchface-state-plan.md`. The face itself stays behind the physical acceptance gates below.
+The watch face, Data Field and selected Audio Provider belong in this repository but are **separate Connect IQ applications with separate application IDs and build artifacts**. See `docs/watchface-state-plan.md` for the protected publisher contract and development face acceptance.
 
 Do not create a separate repository for the watch face unless an actual distribution/tooling constraint later requires it.
 
@@ -93,7 +94,7 @@ Do not create a separate repository for the watch face unless an actual distribu
 
 The watch face is a renderer, not the integration authority.
 
-Before watch-face implementation begins, the Companion must prove on physical hardware that it can:
+Before watch-face production acceptance, the Companion must prove on physical hardware that it can:
 
 1. receive a BookWave playback snapshot;
 2. persist and restore it;
@@ -103,7 +104,7 @@ Before watch-face implementation begins, the Companion must prove on physical ha
 6. participate in reconciliation without starting playback;
 7. publish the BookWave Now Playing complication/state.
 
-Only after those are accepted should the watch face be implemented.
+The owner-authorized development face helps exercise publication and visual acceptance on hardware.
 
 ## Shared playback contract
 
