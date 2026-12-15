@@ -24,14 +24,10 @@ import xml.etree.ElementTree as ET
 ns = {"iq": "http://www.garmin.com/xml/connectiq"}
 manifest = ET.parse("apps/companion/manifest.xml")
 permissions = [item.attrib.get("id") for item in manifest.findall(".//iq:uses-permission", ns)]
-assert permissions == ["Communications", "ComplicationPublisher"], "Companion permissions must match the transport and feed contract"
+assert permissions == ["Communications", "ComplicationPublisher", "Positioning"], "Companion permissions must match transport and foreground weather"
 PY
 
-for forbidden_dir in apps/watchface apps/run-data-field; do
-  if [[ -e "$forbidden_dir" ]]; then
-    fail "Out-of-scope production surface exists: $forbidden_dir"
-  fi
-done
+[[ ! -e apps/run-data-field ]] || fail "Out-of-scope Running Data Field exists"
 
 if find apps shared -type f \( -name '*.kt' -o -name '*.java' -o -name '*.gradle' -o -name '*.gradle.kts' \) -print -quit | grep -q .; then
   fail "Android/JVM production source must not be implemented in the Garmin repository."
@@ -47,6 +43,16 @@ fi
 from pathlib import Path
 import xml.etree.ElementTree as ET
 ns = {"iq": "http://www.garmin.com/xml/connectiq"}
+face = ET.parse("apps/watchface/manifest.xml")
+assert face.find("iq:application", ns).attrib["type"] == "watchface"
+assert {p.attrib["id"] for p in face.findall(".//iq:product", ns)} == {"fenix843mm", "fenix847mm"}
+assert {p.attrib["id"] for p in face.findall(".//iq:uses-permission", ns)} == {
+    "ComplicationSubscriber", "UserProfile", "Positioning", "Communications", "Background"
+}, "The watch face communications permission is for receiving paired phone progress only"
+for path in Path("apps/watchface/source").glob("*.mc"):
+    assert not any(name in path.read_text(encoding="utf8") for name in (
+        "makeWebRequest", "makeImageRequest", "Communications.transmit",
+    )), "The watch face must not make network requests"
 provider = ET.parse("apps/audio-provider/manifest.xml")
 app = provider.find("iq:application", ns)
 assert app.attrib["type"] == "audio-content-provider-app"

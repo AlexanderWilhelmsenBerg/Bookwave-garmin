@@ -1,5 +1,10 @@
 # BookWave Garmin — Delivery Plan
 
+**2026-12-14 development slice:** The owner selected the Mileage First layout and requested an
+installable build. The renderer, preview and optional weather path are delivered as a separate
+Connect IQ app for both fēnix 8 AMOLED targets. [Test steps and limitations](docs/testing/mileage-first.md).
+GF and Companion acceptance remain open and continue to gate production delivery.
+
 **Current hardware follow-up — 2026-10-09:** Owner confirms watch download admission/transfer and Android
 inventory/phone initiation now work. A transfer was interrupted at 25%; Companion state and visual
 acceptance failed. Channel-registration recovery, dual Force sync, scoped explicit resume and named

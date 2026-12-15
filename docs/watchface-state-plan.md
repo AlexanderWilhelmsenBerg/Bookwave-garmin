@@ -1,7 +1,7 @@
 # BookWave state for a future watch face
 
-**Classification:** Accepted owner requirement and architecture; publisher implemented; consumer/watch face deferred; physical acceptance pending.
-**Updated:** 2026-10-08. Delivery tracker: [Garmin #8](https://github.com/AlexanderWilhelmsenBerg/Bookwave-garmin/issues/8); Android
+**Classification:** Accepted architecture; publishers and development face implemented; physical acceptance pending.
+**Updated:** 2026-12-14. Delivery tracker: [Garmin #8](https://github.com/AlexanderWilhelmsenBerg/Bookwave-garmin/issues/8); Android
 [umbrella #119](https://github.com/AlexanderWilhelmsenBerg/Audiobookshelf-Manager-Claude/issues/119).
 
 ## Selected path and ownership
@@ -74,7 +74,6 @@ execution and simulator acceptance are recorded separately from test compilation
 | GF-06 | Long/localized metadata, empty/unknown/incompatible state and readable complication values; owner visual judgment only where needed. |
 | GF-07 | Sustained publication/subscription background behavior and battery cost with exact firmware/Connect versions, source and binary hashes. |
 
-An eventual simulator/temporary subscriber harness may test publication before the production watch
-face exists. This plan creates no watch face or Data Field. Existing G-01/G-02 transport acceptance and
-GD-01–10 device/provider tests remain open. The publisher is a prerequisite for the later watch face;
-physical Companion/control/reconciliation acceptance still gates that face's implementation.
+The owner-authorized [Mileage First development face](testing/mileage-first.md) also serves as the
+subscriber for GF verification. Existing G-01/G-02 transport acceptance and GD-01–10 device/provider
+tests remain open. Physical acceptance remains a production gate. The Running Data Field is separate.

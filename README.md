@@ -1,5 +1,9 @@
 # BookWave Garmin
 
+**Mileage First development face** targets the fēnix 8 AMOLED family. See the
+[sideload and test instructions](docs/testing/mileage-first.md) for the three progress rings,
+sample-data preview, protected playback feeds, and optional Yr weather setup.
+
 **Current recovery delivery — 2026-10-09:** Owner confirms watch downloads, Android inventory and phone
 initiation work; an interrupted 25% transfer and Companion state/appearance remain hardware retests.
 [Native PR #22](https://github.com/AlexanderWilhelmsenBerg/Bookwave-garmin/pull/22) is merged after nine
@@ -40,7 +44,7 @@ Physical GD/GF and prior Companion acceptance remain pending.
 
 Garmin Connect IQ applications for BookWave.
 
-Phase 1 is Companion-first: a normal Connect IQ Device App that owns Garmin-side playback snapshot validation, persistence and truthful disconnected-state display. Phase 2 adds foreground phone transport; phone playback commands, watch face and Running Data Field remain later phases. The separate Audio Provider and publishers are implemented.
+Phase 1 is Companion-first: a normal Connect IQ Device App that owns Garmin-side playback snapshot validation, persistence and truthful disconnected-state display. Phase 2 adds foreground phone transport. The separate Audio Provider, publishers and Mileage First development face are implemented. Phone playback commands and the Running Data Field remain later phases.
 
 ## Current target
 
@@ -54,6 +58,7 @@ Phase 1 is Companion-first: a normal Connect IQ Device App that owns Garmin-side
 ```text
 apps/companion/       Connect IQ Device App
 apps/audio-provider/  native music provider, Sidecar downloads and event journal
+apps/watchface/      Mileage First display and preview
 shared/feed/          protected Complications projection
 shared/model/         playback state, persistence, formatting
 shared/protocol/      versioning and validation
