@@ -1,4 +1,5 @@
 using Toybox.Test;
+using Toybox.Application;
 
 (:test)
 function mileageIsoWeekUsesThursdayAcrossYears(logger) {
@@ -42,6 +43,14 @@ function mileageLabelsFreshYrReading(logger) {
 function faceRejectsQueuedProgressAfterClear(logger) {
     var oldProgress = {"v" => 1, "at" => 1000l, "clear" => false, "book" => 42, "chapter" => 30, "playing" => true};
     var first = FacePhoneProgress.projection(oldProgress, null, 1100l);
+    // Garmin's object store can persist strings but rejects Symbol keys inside dictionaries.
+    var key = "test.phone.progress";
+    try {
+        Application.Storage.setValue(key, first);
+        first = Application.Storage.getValue(key);
+    } finally {
+        Application.Storage.deleteValue(key);
+    }
     Test.assertEqual(30, FacePhoneProgress.visible(first, 1100l)[:chapter]);
     var clear = FacePhoneProgress.projection({"v" => 1, "at" => 1100l, "clear" => true}, first, 1100l);
     Test.assert(FacePhoneProgress.visible(clear, 1100l) == null);

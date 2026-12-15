@@ -29,16 +29,16 @@ module FacePhoneProgress {
         if (!(clear instanceof Lang.Boolean)) {
             return null;
         }
-        if (prior != null && prior[:at] <= now + MAX_CLOCK_SKEW_MS) {
-            if (at < prior[:at] || (at == prior[:at] && !clear)) {
+        if (prior != null && prior["at"] <= now + MAX_CLOCK_SKEW_MS) {
+            if (at < prior["at"] || (at == prior["at"] && !clear)) {
                 return null;
             }
-            if (at == prior[:at] && prior[:clear]) {
+            if (at == prior["at"] && prior["clear"]) {
                 return null;
             }
         }
         if (clear) {
-            return {:at => at, :clear => true};
+            return {"at" => at, "clear" => true};
         }
         var book = message["book"];
         var chapter = message["chapter"];
@@ -47,7 +47,7 @@ module FacePhoneProgress {
             || (chapter != null && !validPercent(chapter)) || (book == null && chapter == null)) {
             return null;
         }
-        return {:at => at, :clear => false, :book => book, :chapter => chapter, :playing => playing};
+        return {"at" => at, "clear" => false, "book" => book, "chapter" => chapter, "playing" => playing};
     }
 
     function current() {
@@ -59,11 +59,12 @@ module FacePhoneProgress {
     }
 
     function visible(value, now) {
-        if (value == null || value[:clear] || now - value[:at] > MAX_AGE_MS || value[:at] > now + MAX_CLOCK_SKEW_MS) {
+        if (value == null || value["clear"] || now - value["at"] > MAX_AGE_MS
+            || value["at"] > now + MAX_CLOCK_SKEW_MS) {
             return null;
         }
-        return {:book => value[:book], :chapter => value[:chapter], :source => "PHONE",
-            :state => value[:playing] ? "playing" : "paused", :observed => value[:at], :event => null};
+        return {:book => value["book"], :chapter => value["chapter"], :source => "PHONE",
+            :state => value["playing"] ? "playing" : "paused", :observed => value["at"], :event => null};
     }
 }
 

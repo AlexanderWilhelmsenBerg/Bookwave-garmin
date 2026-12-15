@@ -9,8 +9,12 @@ class MileageApp extends Application.AppBase {
     }
 
     function getInitialView() {
-        if (!Background.getPhoneAppMessageEventRegistered()) {
-            Background.registerForPhoneAppMessageEvent();
+        try {
+            if (!Background.getPhoneAppMessageEventRegistered()) {
+                Background.registerForPhoneAppMessageEvent();
+            }
+        } catch (unavailable) {
+            // The face can still display watch metrics and protected complications.
         }
         return [new MileageView()];
     }
