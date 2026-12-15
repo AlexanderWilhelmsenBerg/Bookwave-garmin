@@ -37,3 +37,20 @@ function mileageLabelsFreshYrReading(logger) {
     Test.assert(MileageData.yrWeather("YR1|1000|6x|Stavanger", 1200) == null);
     return true;
 }
+
+(:test)
+function faceRejectsQueuedProgressAfterClear(logger) {
+    var oldProgress = {"v" => 1, "at" => 1000l, "clear" => false, "book" => 42, "chapter" => 30, "playing" => true};
+    var first = FacePhoneProgress.projection(oldProgress, null, 1100l);
+    Test.assertEqual(30, FacePhoneProgress.visible(first, 1100l)[:chapter]);
+    var clear = FacePhoneProgress.projection({"v" => 1, "at" => 1100l, "clear" => true}, first, 1100l);
+    Test.assert(FacePhoneProgress.visible(clear, 1100l) == null);
+    Test.assert(FacePhoneProgress.projection(oldProgress, clear, 1100l) == null);
+    oldProgress["at"] = 1100l;
+    Test.assert(FacePhoneProgress.projection(oldProgress, clear, 1100l) == null);
+    oldProgress["at"] = 1101l;
+    var next = FacePhoneProgress.projection(oldProgress, clear, 1101l);
+    Test.assertEqual(42, FacePhoneProgress.visible(next, 1101l)[:book]);
+    Test.assert(FacePhoneProgress.visible(next, 1820000l) == null);
+    return true;
+}

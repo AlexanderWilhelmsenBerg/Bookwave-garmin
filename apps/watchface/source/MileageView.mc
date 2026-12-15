@@ -80,8 +80,11 @@ class MileageView extends WatchUi.WatchFace {
             discover(nowSeconds);
         }
         var nowMs = nowSeconds.toLong() * 1000l + 999l;
+        var directPhone = FacePhoneProgress.current();
+        var phone = directPhone == null ? MileageData.playback(read(_phoneFeed), nowMs)
+            : FacePhoneProgress.visible(directPhone, nowMs);
         var playing = MileageData.selectPlayback(
-            MileageData.playback(read(_phoneFeed), nowMs), MileageData.playback(read(_watchFeed), nowMs));
+            phone, MileageData.playback(read(_watchFeed), nowMs));
         var weather = MileageData.yrWeather(read(_yrFeed), nowSeconds);
         return {
             :month => _mileage[0], :year => _mileage[1], :steps => MileageData.sample(Complications.COMPLICATION_TYPE_STEPS),

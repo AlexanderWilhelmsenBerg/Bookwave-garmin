@@ -38,3 +38,18 @@ Companion can also publish a separate protected complication at id 1 with
 `YR1|receivedEpochSeconds|temperatureC|placeName`. It carries no coordinates or account data.
 The renderer expires readings after two hours. Setup and fallback behavior are documented in
 [Mileage First testing](testing/mileage-first.md).
+
+## Background phone progress
+
+The Mileage First face is also a send-only Android Mobile SDK target, using its manifest ID
+`e472ee8260be4891a7fcdb644a9220bf`. Activate the face once to register Garmin’s
+`registerForPhoneAppMessageEvent()`. The callback accepts a v1 dictionary with `at` in epoch
+milliseconds and Boolean `clear`. Updates add Boolean `playing` and one or both integer display
+percentages `book` and `chapter` (0 through 100). A clear has no playback values.
+
+Android sends from the existing live playback projection and profile/privacy gate. There are
+no titles, account, profile, book IDs or credentials on this lane. The face retains the latest
+projection in its own storage, rejects earlier readings after a clear, and expires display
+values after 30 minutes. Once the direct lane has received data, a stale Companion observation
+cannot replace it. The watch's Audio Provider still publishes through its protected complication,
+so local playback continues to use the existing source selection and signing boundary.

@@ -1,13 +1,28 @@
 using Toybox.Application;
+using Toybox.Background;
 using Toybox.WatchUi;
 
+(:background)
 class MileageApp extends Application.AppBase {
     function initialize() {
         AppBase.initialize();
     }
 
     function getInitialView() {
+        if (!Background.getPhoneAppMessageEventRegistered()) {
+            Background.registerForPhoneAppMessageEvent();
+        }
         return [new MileageView()];
+    }
+
+    function getServiceDelegate() {
+        return [new FacePhoneProgressService()];
+    }
+
+    function onBackgroundData(data) {
+        if (data == true) {
+            WatchUi.requestUpdate();
+        }
     }
 
     function getSettingsView() {

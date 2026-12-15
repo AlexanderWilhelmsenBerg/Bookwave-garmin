@@ -18,19 +18,22 @@
 
 ## Protected playback
 
-Reader and publisher must share a Garmin developer key. CI signs each target with a new temporary
-key. Use the face-only build for layout and watch stats with an existing installation. To exercise
-the private feed, either rebuild the face with the developer key that signed the installed publishers,
-or use the matching-signer three-app set on a spare/empty watch. Preserve existing publisher apps and
-their downloaded books and unsynced progress.
+1. On the matching Android build, connect the watch through Garmin Connect. Select **Mileage First**
+   and turn off preview. Leave the Garmin BookWave Companion closed.
+2. Start a book with known chapter markers in Android BookWave. Check **Phone**, both progress
+   rings, and changes through 30 seconds of playback, a chapter transition, a seek and pause.
+3. Repeat after a phone reconnect and after restarting the watch. Lock or switch the active
+   BookWave profile. Check that readings clear and a delayed old update cannot bring them back.
+   When disconnected, last readings can be cached before the 30-minute expiry.
+4. Repeat with a locally playing BookWave Audio book. The **Watch** source uses a protected
+   complication, so it needs a face and a provider signed by the same Garmin developer key.
+   Use a matching-signer set on a spare/empty watch or rebuild with the installed publisher’s key.
+   Keep installed publisher data intact. The provider currently supplies book progress. Native
+   audio chunks have no guaranteed mapping to an Audiobookshelf chapter.
 
-With a matching publisher, start a phone book, open BookWave Companion, then use **Sync phone** and
-return to the face. Verify the **Phone** label, whole-book value and cached indication. Repeat with
-a book playing through BookWave Audio and check **Watch**. Clear the phone state or disconnect and
-verify that no title is shown, previously published readings age out, and ambiguous sources do not
-choose the greater progress. The current Android sender does not send chapter timing, so chapter
-stays blank outside preview until a publisher sends a validated v2 value. Native audio chunks are
-not equivalent to ABS chapters.
+The direct phone inbox works independently of the Companion and its signing identity. Older
+Android builds can still use the matching-key Companion complication until the face receives
+direct phone data. CI signs each target with a temporary key.
 
 ## Optional Yr weather
 
